@@ -1,0 +1,99 @@
+{
+  "style_profile": "style-profile.md",
+  "items": [
+    {
+      "index": 1,
+      "slug": "hero-cat",
+      "subject": "a small orange cat reading a book under a large oak tree",
+      "aspect": "1:1",
+      "width": 1080,
+      "height": 1080,
+      "mode": "generate",
+      "reference": null,
+      "prompt": "## Composition\n- One centred main subject with generous margin on all sides\n- Eye-level view, single clear focal point, uncluttered background\n- Foreground, midground and background kept as clearly separated flat layers\n\n## Lighting\n- Soft morning light falling from the upper left\n- Warm highlights and gentle shadows, no harsh contrast, no dark scenes\n\n## Palette\n- #F4E3C1 - warm cream\n- #E8A15C - amber\n- #7A9B76 - sage green\n- #4A6741 - deep forest green\n- #8C5A3C - bark brown\n\n## Medium / Finish\n- Flat storybook illustration with a gouache texture and visible paper grain\n- Clean simple shapes, thin or no outlines\n- Never photorealistic, never a 3D render look\n\n## Exclusions\n- No text, letters, numbers or watermarks\n- No neon colours and no gradients fading to black\n- No characters or objects beyond the named subject\n\nSubject: a small orange cat reading a book under a large oak tree",
+      "file_stem": "01-hero-cat",
+      "status": "pass",
+      "qc": {
+        "dimensions_ok": true,
+        "format_ok": true,
+        "size_ok": true,
+        "palette_ok": true,
+        "palette_distance": 25.1,
+        "naming_ok": true,
+        "reasons": []
+      }
+    },
+    {
+      "index": 2,
+      "slug": "forest-path",
+      "subject": "a winding path through pine trees at dawn with mist between the trunks",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "mode": "generate",
+      "reference": null,
+      "prompt": "## Composition\n- One centred main subject with generous margin on all sides\n- Eye-level view, single clear focal point, uncluttered background\n- Foreground, midground and background kept as clearly separated flat layers\n\n## Lighting\n- Soft morning light falling from the upper left\n- Warm highlights and gentle shadows, no harsh contrast, no dark scenes\n\n## Palette\n- #F4E3C1 - warm cream\n- #E8A15C - amber\n- #7A9B76 - sage green\n- #4A6741 - deep forest green\n- #8C5A3C - bark brown\n\n## Medium / Finish\n- Flat storybook illustration with a gouache texture and visible paper grain\n- Clean simple shapes, thin or no outlines\n- Never photorealistic, never a 3D render look\n\n## Exclusions\n- No text, letters, numbers or watermarks\n- No neon colours and no gradients fading to black\n- No characters or objects beyond the named subject\n\nSubject: a winding path through pine trees at dawn with mist between the trunks",
+      "file_stem": "02-forest-path",
+      "status": "failed",
+      "qc": {
+        "dimensions_ok": false,
+        "format_ok": true,
+        "size_ok": true,
+        "palette_ok": true,
+        "palette_distance": 25.5,
+        "naming_ok": true,
+        "reasons": [
+          "dimensions 800x800 (ratio 1.000) do not match preset 16:9 1920x1080 (ratio 1.778) within 2% tolerance"
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "slug": "teapot-still-life",
+      "subject": "a blue enamel teapot with rising steam beside a round window",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "mode": "generate",
+      "reference": null,
+      "prompt": "## Composition\n- One centred main subject with generous margin on all sides\n- Eye-level view, single clear focal point, uncluttered background\n- Foreground, midground and background kept as clearly separated flat layers\n\n## Lighting\n- Soft morning light falling from the upper left\n- Warm highlights and gentle shadows, no harsh contrast, no dark scenes\n\n## Palette\n- #F4E3C1 - warm cream\n- #E8A15C - amber\n- #7A9B76 - sage green\n- #4A6741 - deep forest green\n- #8C5A3C - bark brown\n\n## Medium / Finish\n- Flat storybook illustration with a gouache texture and visible paper grain\n- Clean simple shapes, thin or no outlines\n- Never photorealistic, never a 3D render look\n\n## Exclusions\n- No text, letters, numbers or watermarks\n- No neon colours and no gradients fading to black\n- No characters or objects beyond the named subject\n\nSubject: a blue enamel teapot with rising steam beside a round window",
+      "file_stem": "03-teapot-still-life",
+      "status": "failed",
+      "qc": {
+        "dimensions_ok": true,
+        "format_ok": true,
+        "size_ok": true,
+        "palette_ok": false,
+        "palette_distance": 175.2,
+        "naming_ok": true,
+        "reasons": [
+          "dominant palette distance 175.2 exceeds threshold 60.0 from the style profile palette"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "slug": "hero-cat-winter",
+      "subject": "add falling snow and a red scarf on the cat",
+      "aspect": "3:4",
+      "width": 1080,
+      "height": 1440,
+      "mode": "edit",
+      "reference": "01-hero-cat.png",
+      "prompt": "Edit the reference image (01-hero-cat.png). Change only: add falling snow and a red scarf on the cat. Keep everything else identical - composition, lighting, palette, medium and all other elements unchanged.\n\nStyle block (verbatim):\n## Composition\n- One centred main subject with generous margin on all sides\n- Eye-level view, single clear focal point, uncluttered background\n- Foreground, midground and background kept as clearly separated flat layers\n\n## Lighting\n- Soft morning light falling from the upper left\n- Warm highlights and gentle shadows, no harsh contrast, no dark scenes\n\n## Palette\n- #F4E3C1 - warm cream\n- #E8A15C - amber\n- #7A9B76 - sage green\n- #4A6741 - deep forest green\n- #8C5A3C - bark brown\n\n## Medium / Finish\n- Flat storybook illustration with a gouache texture and visible paper grain\n- Clean simple shapes, thin or no outlines\n- Never photorealistic, never a 3D render look\n\n## Exclusions\n- No text, letters, numbers or watermarks\n- No neon colours and no gradients fading to black\n- No characters or objects beyond the named subject",
+      "file_stem": "04-hero-cat-winter",
+      "status": "failed",
+      "qc": {
+        "dimensions_ok": null,
+        "format_ok": null,
+        "size_ok": null,
+        "palette_ok": null,
+        "palette_distance": null,
+        "naming_ok": null,
+        "reasons": [
+          "missing output file (expected 04-hero-cat-winter.<ext>)"
+        ]
+      }
+    }
+  ]
+}

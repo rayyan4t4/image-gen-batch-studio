@@ -1,0 +1,135 @@
+=== STEP 1: new_style_profile.py (scaffold) ===
+wrote style profile scaffold: verification/smoke-set/style-profile-scaffold.md
+--- scaffolded profile ---
+# Style Profile - smoke-set
+
+## Composition
+- TODO: framing, subject placement, margins, viewpoint, layering.
+
+## Lighting
+- TODO: light source, direction, softness, contrast, time-of-day feel.
+
+## Palette
+- #FFFFFF - TODO: replace with the set's real colours, one hex per line
+- #000000 - TODO
+
+## Medium / Finish
+- TODO: medium (e.g. flat illustration, photo, 3D render), texture, finish.
+
+## Exclusions
+- TODO: what must never appear (text, watermarks, neon colours, extra characters...).
+
+## Golden references
+- None yet - the first approved outputs of this set become golden references; list their file paths here.
+
+=== STEP 2: set up smoke set from examples ===
+copied examples/style-profile.md and examples/scenes.csv into verification/smoke-set
+
+=== STEP 3: build_manifest.py ===
+wrote manifest with 4 items: verification/smoke-set/manifest.json
+--- manifest summary (index, slug, mode, aspect, status) ---
+1 hero-cat generate 1:1 1080 x 1080 planned qc= {'dimensions_ok': None, 'format_ok': None, 'size_ok': None, 'palette_ok': None, 'palette_distance': None, 'naming_ok': None, 'reasons': []}
+2 forest-path generate 16:9 1920 x 1080 planned qc= {'dimensions_ok': None, 'format_ok': None, 'size_ok': None, 'palette_ok': None, 'palette_distance': None, 'naming_ok': None, 'reasons': []}
+3 teapot-still-life generate 4:5 1080 x 1350 planned qc= {'dimensions_ok': None, 'format_ok': None, 'size_ok': None, 'palette_ok': None, 'palette_distance': None, 'naming_ok': None, 'reasons': []}
+4 hero-cat-winter edit 3:4 1080 x 1440 planned qc= {'dimensions_ok': None, 'format_ok': None, 'size_ok': None, 'palette_ok': None, 'palette_distance': None, 'naming_ok': None, 'reasons': []}
+
+--- item 1 prompt (generate) ---
+## Composition
+- One centred main subject with generous margin on all sides
+- Eye-level view, single clear focal point, uncluttered background
+- Foreground, midground and background kept as clearly separated flat layers
+
+## Lighting
+- Soft morning light falling from the upper left
+- Warm highlights and gentle shadows, no harsh contrast, no dark scenes
+
+## Palette
+- #F4E3C1 - warm cream
+- #E8A15C - amber
+- #7A9B76 - sage green
+- #4A6741 - deep forest green
+- #8C5A3C - bark brown
+
+## Medium / Finish
+- Flat storybook illustration with a gouache texture and visible paper grain
+- Clean simple shapes, thin or no outlines
+- Never photorealistic, never a 3D render look
+
+## Exclusions
+- No text, letters, numbers or watermarks
+- No neon colours and no gradients fading to black
+- No characters or objects beyond the named subject
+
+Subject: a small orange cat reading a book under a large oak tree
+
+--- item 4 prompt (edit) ---
+Edit the reference image (01-hero-cat.png). Change only: add falling snow and a red scarf on the cat. Keep everything else identical - composition, lighting, palette, medium and all other elements unchanged.
+
+Style block (verbatim):
+## Composition
+- One centred main subject with generous margin on all sides
+- Eye-level view, single clear focal point, uncluttered background
+- Foreground, midground and background kept as clearly separated flat layers
+
+## Lighting
+- Soft morning light falling from the upper left
+- Warm highlights and gentle shadows, no harsh contrast, no dark scenes
+
+## Palette
+- #F4E3C1 - warm cream
+- #E8A15C - amber
+- #7A9B76 - sage green
+- #4A6741 - deep forest green
+- #8C5A3C - bark brown
+
+## Medium / Finish
+- Flat storybook illustration with a gouache texture and visible paper grain
+- Clean simple shapes, thin or no outlines
+- Never photorealistic, never a 3D render look
+
+## Exclusions
+- No text, letters, numbers or watermarks
+- No neon colours and no gradients fading to black
+- No characters or objects beyond the named subject
+
+=== STEP 4: create dummy outputs with PIL ===
+created verification/smoke-set/01-hero-cat.png size=(1080, 1080) bytes=1484493
+created verification/smoke-set/02-forest-path.png size=(800, 800) bytes=814103
+created verification/smoke-set/03-teapot-still-life.png size=(1080, 1350) bytes=1858180
+item 4 (04-hero-cat-winter) intentionally NOT created
+
+=== STEP 5: qc_set.py ===
+PASS 01-hero-cat
+FAIL 02-forest-path: dimensions 800x800 (ratio 1.000) do not match preset 16:9 1920x1080 (ratio 1.778) within 2% tolerance
+FAIL 03-teapot-still-life: dominant palette distance 175.2 exceeds threshold 60.0 from the style profile palette
+FAIL 04-hero-cat-winter: missing output file
+wrote QC report: verification/smoke-set/qc-report.md (1 pass, 3 failed)
+
+=== STEP 6: manifest statuses after QC ===
+1 hero-cat -> pass | reasons: []
+2 forest-path -> failed | reasons: ['dimensions 800x800 (ratio 1.000) do not match preset 16:9 1920x1080 (ratio 1.778) within 2% tolerance']
+3 teapot-still-life -> failed | reasons: ['dominant palette distance 175.2 exceeds threshold 60.0 from the style profile palette']
+4 hero-cat-winter -> failed | reasons: ['missing output file (expected 04-hero-cat-winter.<ext>)']
+
+=== STEP 7: qc-report.md ===
+# QC Report - smoke-set
+
+Items: 4 | Passed: 1 | Failed: 3
+Palette threshold: 60.0 | Ratio tolerance: 2% | Min file size: 5120 bytes
+
+## Failures
+
+- 02-forest-path - dimensions 800x800 (ratio 1.000) do not match preset 16:9 1920x1080 (ratio 1.778) within 2% tolerance
+- 03-teapot-still-life - dominant palette distance 175.2 exceeds threshold 60.0 from the style profile palette
+- 04-hero-cat-winter - missing output file (expected 04-hero-cat-winter.<ext>)
+
+## Results
+
+| # | File | Status | Palette distance |
+|---|------|--------|------------------|
+| 1 | 01-hero-cat.png | pass | 25.1 |
+| 2 | 02-forest-path.png | failed | 25.5 |
+| 3 | 03-teapot-still-life.png | failed | 175.2 |
+| 4 | (missing) | failed | - |
+
+=== EXPECTED: item1 pass, item2 fail (dimensions), item3 fail (palette), item4 fail (missing) ===

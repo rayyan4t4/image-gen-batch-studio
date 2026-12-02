@@ -1,0 +1,5 @@
+name: image_gen_batch_studio
+title: Image Gen Batch Studio
+description: Generate image sets with a locked style profile, a QC-tracked manifest and deterministic dimension and palette checks so a whole set stays on-style.
+category: Media and creation
+include_in_prompt: false

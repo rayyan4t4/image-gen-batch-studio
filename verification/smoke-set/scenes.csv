@@ -1,0 +1,5 @@
+slug,subject,aspect,mode,reference
+hero-cat,a small orange cat reading a book under a large oak tree,1:1,generate,
+forest-path,a winding path through pine trees at dawn with mist between the trunks,16:9,generate,
+teapot-still-life,a blue enamel teapot with rising steam beside a round window,4:5,generate,
+hero-cat-winter,add falling snow and a red scarf on the cat,3:4,edit,01-hero-cat.png
